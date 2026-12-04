@@ -49,13 +49,11 @@ export const MATRICES = {
     units: [
       { key: 'b1', name: 'Encuadre y evaluación inicial' },
       { key: 'b2', name: 'Evaluación de prácticas parentales y estrés del cuidador' },
-      { key: 'b3', name: 'Psicoeducación conductual y análisis funcional' },
-      { key: 'b4', name: 'Eventos privados y validación emocional' },
-      { key: 'b5', name: 'Instrucciones claras y selección de estrategias' },
-      { key: 'b6', name: 'Entrenamiento en estrategias de modificación conductual' },
-      { key: 'b7', name: 'Observación y modelamiento en la interacción familiar' },
-      { key: 'b8', name: 'Regulación emocional del cuidador' },
-      { key: 'b9', name: 'Resolución de problemas y prevención de recaídas' },
+      { key: 'b3', name: 'Psicoeducación en análisis funcional de la conducta' },
+      { key: 'b4', name: 'Entrenamiento conductual bajo modelamiento y moldeamiento' },
+      { key: 'b5', name: 'Identificación de eventos privados y validación emocional' },
+      { key: 'b6', name: 'Resolución de problemas en la crianza' },
+      { key: 'b7', name: 'Generalización, seguimiento y prevención de recaídas' },
     ],
   },
   C: {
