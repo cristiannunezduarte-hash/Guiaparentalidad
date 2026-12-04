@@ -68,7 +68,7 @@ export const MATRICES = {
       { key: 'c2', name: 'Las 11 sesiones guardan una secuencia lógica y progresiva' },
       { key: 'c3', name: 'Las técnicas propuestas son coherentes con el marco teórico declarado' },
       { key: 'c4', name: 'La guía es replicable: otro profesional podría aplicarla de manera equivalente' },
-      { key: 'c5', name: 'La guía es adecuada para niños y niñas de 4 a 12 años y sus cuidadores' },
+      { key: 'c5', name: 'La guía es adecuada para niños, niñas y adolescentes de 4 a 12 años y sus cuidadores' },
     ],
   },
 };
