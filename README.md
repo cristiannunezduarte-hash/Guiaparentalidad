@@ -15,6 +15,17 @@ App en Cloudflare (plan gratuito): Worker + base de datos D1.
 - Las respuestas enviadas se guardan en la tabla `answers` y un *trigger* de la base de datos impide modificarlas.
 - La retroalimentación y las nuevas calificaciones van en una tabla aparte (`revisions`); la calificación inicial nunca se toca.
 
+## Desplegar en una cuenta de Cloudflare nueva
+1. Token con plantilla "Edit Cloudflare Workers" + Cuenta → D1 → Editar.
+2. En `wrangler.jsonc` poner el `account_id` de la cuenta nueva.
+3. `npx wrangler d1 create validacion-guia-db` y copiar el `database_id` nuevo en `wrangler.jsonc`.
+4. `npx wrangler d1 execute validacion-guia-db --remote --file=schema.sql`
+5. `npx wrangler deploy`
+6. `npx wrangler secret put ADMIN_PASSWORD` (contraseña del panel).
+
+Nota: los archivos de `public/` se empaquetan dentro del Worker (`build-assets.mjs`), no como Static Assets,
+porque la subida de Static Assets usa un token propio que el proxy del entorno de Claude reemplaza.
+
 ## Desplegar cambios
 ```
 npm install
