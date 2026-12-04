@@ -2,8 +2,8 @@
 
 App en Cloudflare (plan gratuito): Worker + base de datos D1.
 
-- Jurados: `https://validacion-guia.almaespacios-co.workers.dev/j/<código>` (enlace personal creado desde el panel)
-- Panel de autoras: `https://validacion-guia.almaespacios-co.workers.dev/admin`
+- Jurados: `https://validacion-guia.cristian-nunez-duarte.workers.dev/j/<código>` (enlace personal creado desde el panel)
+- Panel de autoras: `https://validacion-guia.cristian-nunez-duarte.workers.dev/admin`
 
 ## Estructura
 - `public/shared.js`: unidades, criterios, escala 1–10, umbrales del concepto final, validación y estadística (V de Aiken). **Único lugar para cambiar textos o reglas.**
