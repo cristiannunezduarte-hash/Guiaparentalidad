@@ -36,7 +36,7 @@ export const MATRICES = {
     units: [
       { key: 'a1', name: 'Fundamentación teórica y conceptual' },
       { key: 'a2', name: 'Objetivos de la guía' },
-      { key: 'a3', name: 'Población y criterios de selección' },
+      { key: 'a3', name: 'Población y criterios de inclusión' },
       { key: 'a4', name: 'Instrumentos, formatos y anexos' },
       { key: 'a5', name: 'Aspectos éticos y de aplicación profesional' },
     ],
@@ -53,7 +53,7 @@ export const MATRICES = {
       { key: 'b4', name: 'Eventos privados y validación emocional' },
       { key: 'b5', name: 'Instrucciones claras y selección de estrategias' },
       { key: 'b6', name: 'Entrenamiento en estrategias de modificación conductual' },
-      { key: 'b7', name: 'Observación y modelamiento en la intervención familiar' },
+      { key: 'b7', name: 'Observación y modelamiento en la interacción familiar' },
       { key: 'b8', name: 'Regulación emocional del cuidador' },
       { key: 'b9', name: 'Resolución de problemas y prevención de recaídas' },
     ],
