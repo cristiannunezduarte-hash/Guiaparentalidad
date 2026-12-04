@@ -1,0 +1,10 @@
+{
+  "name": "validacion-guia",
+  "main": "src/index.js",
+  "build": { "command": "node build-assets.mjs" },
+  "compatibility_date": "2025-09-01",
+  "account_id": "5d4c592808268ddb190a7760a6347e47",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "validacion-guia-db", "database_id": "54bf28bf-c510-4368-a2cc-45372d623a9e" }
+  ]
+}
