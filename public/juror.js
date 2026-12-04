@@ -6,8 +6,11 @@ import { $, $$, esc, toast, confirmDialog, debounce, fmtDate } from '/ui.js';
 
 const app = $('#app');
 const TOKEN_KEY = 'vg_token';
+// Vista previa para las autoras (/vista): la misma app del jurado, con todas las matrices
+// habilitadas y sin guardar nada en la base de datos.
+const PREVIEW = /^\/vista\/?$/.test(location.pathname);
 
-function store(k, v) { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }
+function store(k, v) { if (PREVIEW) return; try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }
 function load(k) { try { return localStorage.getItem(k); } catch { return null; } }
 
 let token = null;
@@ -18,6 +21,7 @@ let saveStatus = '';
 
 // ---------- API ----------
 async function api(path, opts = {}) {
+  if (PREVIEW) return previewApi(path, opts);
   const res = await fetch(`/api/j/${encodeURIComponent(token)}${path}`, {
     method: opts.method || 'GET',
     headers: opts.body ? { 'content-type': 'application/json' } : {},
@@ -28,6 +32,69 @@ async function api(path, opts = {}) {
   return data;
 }
 
+// Simula la API en memoria para la vista previa.
+function previewApi(path, opts) {
+  const clone = () => JSON.parse(JSON.stringify(state));
+  if (path === '') return clone();
+  if (path === '/profile') {
+    state.profile = { ...opts.body, fecha: new Date().toISOString().slice(0, 10) };
+    state.profile_at ||= new Date().toISOString();
+    return clone();
+  }
+  const [, action, m] = path.split('/');
+  if (action === 'answers') return { ok: true };
+  if (action === 'submit') {
+    const errors = validateMatrix(m, opts.body.data);
+    if (errors.length) { const e = new Error('La matriz está incompleta.'); e.data = { errors }; throw e; }
+    const t = new Date().toISOString();
+    if (m === 'C') opts.body.data.declaration.fecha = t.slice(0, 10);
+    state.answers[m] = { data: opts.body.data, status: 'submitted', updated_at: t, submitted_at: t };
+    return clone();
+  }
+  return {};
+}
+
+function previewState() {
+  return {
+    id: 'vista', label: 'Vista previa', profile: null, profile_at: null,
+    answers: {}, access: { A: true, B: true, C: true },
+  };
+}
+
+async function bootPreview() {
+  let ok = false;
+  try {
+    const t = localStorage.getItem('vg_admin');
+    const r = t && await fetch('/api/admin/ping', { headers: { authorization: 'Bearer ' + t } });
+    ok = !!r?.ok;
+  } catch {}
+  if (!ok) {
+    app.innerHTML = `<div class="card" style="max-width:480px;margin:40px auto"><h1>Vista del jurado</h1>
+      <div class="notice warn">Esta vista es solo para las autoras. Ingrese primero al panel y vuelva a abrir la vista desde allí.</div>
+      <a class="btn primary" href="/admin">Ir al panel</a></div>`;
+    return;
+  }
+  state = previewState();
+  for (const m of ['A', 'B', 'C']) drafts[m] = m === 'C' ? { items: {}, comment: '', declaration: {} } : { units: {} };
+  $('#who').textContent = 'Vista previa (autoras)';
+  document.title = 'Vista del jurado · Vista previa';
+  view = 'intro';
+  render();
+}
+
+const PREVIEW_SCREENS = [
+  ['intro', 'Presentación y perfil'], ['A', 'Matriz A'], ['waitB', 'Espera de la B'], ['B', 'Matriz B'], ['C', 'Matriz C y firma'], ['done', 'Pantalla final'],
+];
+function previewBar() {
+  return `<div class="notice warn preview-bar">
+    <b>Vista previa del jurado.</b> Así ven la app los jurados. Puede llenar y "enviar" para ver cada paso; nada se guarda y se borra al recargar.
+    <div class="row" style="margin-top:8px;gap:6px">
+      ${PREVIEW_SCREENS.map(([k, l]) => `<button type="button" class="btn sm ${view === k ? 'primary' : ''}" data-preview="${k}">${l}</button>`).join('')}
+      <button type="button" class="btn sm" data-preview-reset>↺ Empezar de nuevo</button>
+    </div>
+  </div>`;
+}
+
 // ---------- Inicio ----------
 function tokenFromUrl() {
   const m = location.pathname.match(/^\/j\/([A-Za-z0-9]+)/);
@@ -35,6 +102,7 @@ function tokenFromUrl() {
 }
 
 async function boot() {
+  if (PREVIEW) return bootPreview();
   token = tokenFromUrl() || load(TOKEN_KEY);
   if (!token) return renderAccess();
   try {
@@ -99,7 +167,7 @@ function steps() {
     { key: 'A', label: 'Matriz A', done: submitted('A'), can: state.access.A },
     { key: 'B', label: 'Matriz B', done: submitted('B'), can: state.access.B || submitted('A') },
     { key: 'C', label: 'Matriz C', done: submitted('C'), can: state.access.C },
-  ];
+  ].map((s) => (PREVIEW ? { ...s, can: true } : s));
 }
 
 function stepsHtml() {
@@ -122,7 +190,11 @@ function render() {
     intro: renderIntro, A: () => renderMatrix('A'), B: () => renderMatrix('B'), C: renderC, waitB: renderWaitB, done: renderDone,
   }[view]();
   app.onclick = null;
-  app.innerHTML = stepsHtml() + body;
+  app.innerHTML = (PREVIEW ? previewBar() : '') + stepsHtml() + body;
+  if (PREVIEW) {
+    $$('[data-preview]').forEach((b) => (b.onclick = () => go(b.dataset.preview)));
+    $('[data-preview-reset]').onclick = () => location.reload();
+  }
   $$('.step.clickable').forEach((el) => {
     el.onclick = () => go(el.dataset.step);
     el.onkeydown = (e) => { if (e.key === 'Enter') go(el.dataset.step); };

@@ -190,6 +190,8 @@ async function handleAdmin(req, env, parts) {
   }
   if (!(await isAdmin(req, env))) return err('No autorizado', 401);
 
+  if (action === 'ping' && req.method === 'GET') return json({ ok: true });
+
   if (action === 'data' && req.method === 'GET') {
     const [jurors, answers, revisions, settings] = await Promise.all([
       env.DB.prepare('SELECT * FROM jurors ORDER BY created_at').all(),

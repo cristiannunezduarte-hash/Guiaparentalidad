@@ -152,6 +152,7 @@ tfoot td { font-weight: 700; background: var(--surface-2); }
 .tab { appearance: none; border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--ink-2); padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .tab:hover { background: var(--surface-2); }
 .tab.on { background: var(--brand-soft); color: var(--brand); }
+a.tab { text-decoration: none; display: inline-flex; align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 9px; overflow: hidden; background: var(--surface); }
 .seg button { appearance: none; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; cursor: pointer; color: var(--ink-2); }
 .seg button + button { border-left: 1px solid var(--line-2); }

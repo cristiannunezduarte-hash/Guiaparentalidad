@@ -172,7 +172,7 @@ async function start() {
   try { await loadData(); } catch (e) { if (token) app.innerHTML = `<div class="notice bad">${esc(e.message)}</div>`; return; }
   route();
 }
-$$('.tab').forEach((t) => (t.onclick = () => { location.hash = t.dataset.tab; }));
+$$('.tab[data-tab]').forEach((t) => (t.onclick = () => { location.hash = t.dataset.tab; }));
 $('#reload').onclick = () => refresh();
 $('#logout').onclick = logout;
 window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
