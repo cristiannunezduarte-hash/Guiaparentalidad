@@ -63,7 +63,7 @@ input[type=text], input[type=email], input[type=number], input[type=password], t
   width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 9px; padding: 9px 11px;
 }
 textarea { min-height: 84px; resize: vertical; }
-input:focus, textarea:focus, select:focus, .btn:focus-visible, .score button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+input:focus, textarea:focus, select:focus, .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 .field { margin-bottom: 14px; }
 .req { color: var(--bad); }
 .check { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
@@ -110,13 +110,19 @@ tfoot td { font-weight: 700; background: var(--surface-2); }
 .crit { padding: 10px 0; border-top: 1px dashed var(--line); }
 .crit-name { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
 .crit-name .q { font-weight: 400; color: var(--ink-3); font-size: 13px; }
-.score { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
-.score button { appearance: none; border: 1px solid var(--line-2); background: var(--surface); border-radius: 8px; height: 38px; font: inherit; font-weight: 600; cursor: pointer; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.score button:hover:not(:disabled) { border-color: var(--brand); }
-.score button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
-.score button.on.lo { background: var(--bad); border-color: var(--bad); }
-.score button.on.mid { background: #c98a10; border-color: #c98a10; }
+.score { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); padding: 2px 0; }
+.score::before { content: ""; position: absolute; left: 5%; right: 5%; top: 50%; height: 1px; background: var(--line); }
+.score button { position: relative; appearance: none; border: 0; background: transparent; padding: 0; height: 40px; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-3); cursor: pointer; font-variant-numeric: tabular-nums; isolation: isolate; }
+.score button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; background: var(--surface); transition: background .15s, transform .15s; z-index: -1; }
+.score button:hover:not(:disabled) { color: var(--ink); }
+.score button:hover:not(:disabled)::before { background: var(--surface-2); }
+.score button.on { color: #fff; font-weight: 700; }
+.score button.on::before { background: var(--brand); transform: scale(1.05); }
+.score button.on.lo::before { background: #d0675e; }
+.score button.on.mid::before { background: #d9a03a; }
 .score button:disabled { cursor: default; }
+.score button:focus-visible { outline: none; }
+.score button:focus-visible::before { box-shadow: 0 0 0 2px var(--brand); }
 .score-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
 .aspects { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .aspects label { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer; }
@@ -176,8 +182,8 @@ dialog::backdrop { background: rgba(20, 30, 25, .45); }
   body { font-size: 15px; }
   .wrap { padding: 14px 12px 80px; }
   .card, .unit { padding: 14px; }
-  .score { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .score button { height: 42px; }
+  .score button { height: 38px; font-size: 14px; }
+  .score button::before { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
   .step .lbl { display: none; }
   .step.current .lbl { display: inline; }
   h1 { font-size: 1.3rem; }

@@ -404,7 +404,7 @@ async function submitMatrix(m) {
     await confirmDialog({ title: 'Faltan datos', body: `<div class="notice warn"><ul>${errors.map((e) => `<li>${esc(e.msg)}</li>`).join('')}</ul></div>`, ok: 'Entendido', cancel: '' });
     return;
   }
-  const next = m === 'A' ? 'Después del envío se realizará la sesión de retroalimentación y luego se habilitará la Matriz B.' : m === 'B' ? 'Luego podrá diligenciar la Matriz C (evaluación global).' : '';
+  const next = m === 'A' ? 'Después del envío se realizará la sesión de retroalimentación y luego se habilitará la Matriz B.' : m === 'B' ? 'Luego podrá diligenciar la Matriz C (evaluación global y concepto final).' : '';
   const ok = await confirmDialog({
     title: `¿Enviar ${MATRICES[m].short}?`,
     body: `<p>Una vez enviada, sus calificaciones quedan registradas como <b>calificación inicial</b> y no podrán modificarse.</p><p class="muted">${next}</p>`,
